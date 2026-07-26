@@ -1,1 +1,63 @@
-# Privacy-First-Conversational-Event-Analysis-Pipeline
+# 隐私优先的压力回应研究
+
+## 研究问题
+
+当任一方表达学业或未来压力时，哪些可观察回应方式（情感确认、追问、建议、转移、无及时回应）与同一会话内 30/60 分钟的继续或修复、升级、退出更常同时出现？
+
+这是单一双人聊天记录上的探索性观察研究。所有结论只能使用“同时出现”“相关”“共现”等关联性表述，不能解释为回应方式导致了后续结果，也不能用于关系判决或人格诊断。
+
+## 隐私与数据流
+
+流水线只在本机读取现有消息 CSV 和原始 DOCX；不会修改、复制、上传或外传源数据。持久化输出不含消息原文、姓名、账号、精确日期、精确时间或源记录索引。参与者用稳定的 A/B 表示，日期仅保留到季度。
+
+主流程：
+
+1. 校验输入结构并审计原始 DOCX 的二进制和正文 XML 文件级重复。
+2. 以 `时间戳 + 发送者 + 消息类型 + 内容` 四字段完全相等为消息级重复；保留稳定源顺序中的第一条。
+3. 用本地关键词规则提取压力候选；同一方连续候选间隔不超过 60 分钟时合并为一个压力片段。
+4. 按 `A/B × 季度 × 触发类型` 分层，并用固定种子随机抽取 80 个事件。
+5. 生成不含原文的最小匿名标注表，并以 **AI-assisted preliminary coding（AI 辅助初步编码）** 按编码手册完成初筛；信息不足使用 `uncertain_insufficient_context`，不猜测。
+6. 完整性门禁通过后，按回应类型分别计算各结果的计数、类型内比例和 Wilson 95% 区间；所有事件表和结果表都持久化编码来源字段。
+
+## 运行
+
+在项目根目录执行：
+
+```bash
+python3 privacy_research/run_pipeline.py
+python3 -m unittest discover -s privacy_research/tests -v
+```
+
+首次运行会生成 `privacy_research/outputs/annotation_sheet.csv`。当前冻结的 AI 辅助初步标签可重复应用：
+
+```bash
+python3 privacy_research/apply_preliminary_coding.py
+python3 privacy_research/run_pipeline.py
+```
+
+如需在本机复核某个匿名事件，可运行审阅器；它仅在本地终端瞬时显示 A/B 化上下文，并在保存前遮蔽常见 URL、邮箱、手机号、账号、证件号和 @ 提及。自动遮蔽无法识别所有第三方姓名；可重复传入 `--mask-term` 增加本地替换词：
+
+```bash
+python3 privacy_research/review_events.py --event-id E001 --mask-term "需遮蔽词"
+```
+
+不要截图、复制或把终端内容粘贴到在线服务。审阅器只写回编码手册允许的类别字段。
+
+当前 80 个候选已完成 AI 辅助初步编码，其中 31 个保留、49 个排除。完整性门禁已通过，`results_by_30m.csv`、`results_by_60m.csv` 和 `results.md` 包含探索性数值。当前没有人工双人编码、人工一致性或独立验证；这些数值不能写成经人工验证的结论。
+
+## 输出
+
+- `dedup_audit.json`：聚合去重审计、抽样信息、门禁状态和隐私扫描。
+- `dedup_sensitivity.csv`：不去重与完全去重、30/60/90 分钟片段间隔的敏感性对照。
+- `annotation_sheet.csv`：唯一的事件级持久化表，仅含事件号、A/B、季度、触发类型、回应类型、30/60 分钟结果和编码来源。
+- `results_by_30m.csv`、`results_by_60m.csv`：回应类型 × 结果统计表。
+- `sample_disposition.csv`：80 个候选的保留/排除聚合分布。
+- `results.md`：关联性语言的可读结果页，明确标注 AI 辅助初步编码来源。
+
+## 可复现设置
+
+- Python：仅使用标准库。
+- 随机种子：`20260726`。
+- 主样本：80 个事件。
+- 主片段合并阈值：60 分钟。
+- 命令行可用 `--target-n` 和 `--seed` 做显式变更；若已有标签，流水线会用整体数据指纹、样本规模和种子门禁拒绝把事件号标签静默复用到不同样本。

@@ -1,0 +1,25 @@
+response_type,outcome,count,response_type_total,proportion,wilson_95_low,wilson_95_high,coding_provenance
+validation,continue_or_repair,2,3,0.666667,0.207660,0.938508,AI-assisted preliminary coding
+validation,escalation,0,3,0.000000,0.000000,0.561497,AI-assisted preliminary coding
+validation,exit,1,3,0.333333,0.061492,0.792340,AI-assisted preliminary coding
+validation,uncertain_insufficient_context,0,3,0.000000,0.000000,0.561497,AI-assisted preliminary coding
+follow_up,continue_or_repair,4,4,1.000000,0.510109,1.000000,AI-assisted preliminary coding
+follow_up,escalation,0,4,0.000000,0.000000,0.489891,AI-assisted preliminary coding
+follow_up,exit,0,4,0.000000,0.000000,0.489891,AI-assisted preliminary coding
+follow_up,uncertain_insufficient_context,0,4,0.000000,0.000000,0.489891,AI-assisted preliminary coding
+advice,continue_or_repair,7,7,1.000000,0.645670,1.000000,AI-assisted preliminary coding
+advice,escalation,0,7,0.000000,0.000000,0.354330,AI-assisted preliminary coding
+advice,exit,0,7,0.000000,0.000000,0.354330,AI-assisted preliminary coding
+advice,uncertain_insufficient_context,0,7,0.000000,0.000000,0.354330,AI-assisted preliminary coding
+shift,continue_or_repair,7,9,0.777778,0.452589,0.936775,AI-assisted preliminary coding
+shift,escalation,1,9,0.111111,0.019891,0.435000,AI-assisted preliminary coding
+shift,exit,1,9,0.111111,0.019891,0.435000,AI-assisted preliminary coding
+shift,uncertain_insufficient_context,0,9,0.000000,0.000000,0.299145,AI-assisted preliminary coding
+no_timely_response,continue_or_repair,0,5,0.000000,0.000000,0.434482,AI-assisted preliminary coding
+no_timely_response,escalation,0,5,0.000000,0.000000,0.434482,AI-assisted preliminary coding
+no_timely_response,exit,5,5,1.000000,0.565518,1.000000,AI-assisted preliminary coding
+no_timely_response,uncertain_insufficient_context,0,5,0.000000,0.000000,0.434482,AI-assisted preliminary coding
+uncertain_insufficient_context,continue_or_repair,2,3,0.666667,0.207660,0.938508,AI-assisted preliminary coding
+uncertain_insufficient_context,escalation,0,3,0.000000,0.000000,0.561497,AI-assisted preliminary coding
+uncertain_insufficient_context,exit,1,3,0.333333,0.061492,0.792340,AI-assisted preliminary coding
+uncertain_insufficient_context,uncertain_insufficient_context,0,3,0.000000,0.000000,0.561497,AI-assisted preliminary coding
