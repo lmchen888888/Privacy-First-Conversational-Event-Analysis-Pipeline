@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Never publish raw or identifiable conversation exports.
+raw/
+data/
+*聊天记录原始数据/
+luozhi_full_analysis/
+tmp/
+*.docx
+*.html
+*.mp3
+!index.html
+
+# Local audit contains a whole-source fingerprint and is regenerated locally.
+privacy_research/outputs/dedup_audit.json

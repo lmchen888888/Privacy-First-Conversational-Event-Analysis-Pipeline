@@ -1,0 +1,5 @@
+variant,message_rows,candidate_message_hits,eligible_pressure_episodes,sampled_events,coding_provenance
+raw_no_dedup_gap60,52560,144,132,80,AI-assisted preliminary coding
+exact_dedup_gap30,52260,144,132,80,AI-assisted preliminary coding
+exact_dedup_gap60_primary,52260,144,132,80,AI-assisted preliminary coding
+exact_dedup_gap90,52260,144,129,80,AI-assisted preliminary coding

@@ -1,0 +1,5 @@
+trigger_type,count,proportion,coding_provenance
+academic_pressure,27,0.337500,AI-assisted preliminary coding
+career_future_pressure,3,0.037500,AI-assisted preliminary coding
+general_future_uncertainty,1,0.012500,AI-assisted preliminary coding
+exclude_not_stress,49,0.612500,AI-assisted preliminary coding
