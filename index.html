@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="隐私优先的会话事件分析流水线：AI-assisted preliminary coding 的项目展示页、方法摘要、结果概览与代码入口。"
+    />
+    <title>隐私优先的会话事件分析流水线 | 项目展示页</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Portfolio project · Resume-ready showcase</p>
+          <h1>隐私优先的会话事件分析流水线</h1>
+          <p class="subtitle">
+            一个可复跑、只在本机处理、以最小匿名输出为原则的研究型代码项目。
+            页面把代码、方法、验证和结果收敛到一个可直接审阅的入口。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="./privacy_research/RESUME_PROJECT_PACKAGE.md">查看简历项目包</a>
+            <a class="button button-secondary" href="./privacy_research/VALIDATION_REPORT.md">查看验证报告</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="stat">
+            <span class="stat-label">输入记录</span>
+            <strong>52,560</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">保留事件</span>
+            <strong>31 / 80</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">排除候选</span>
+            <strong>49</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">编码口径</span>
+            <strong>AI-assisted preliminary coding</strong>
+          </div>
+        </aside>
+      </header>
+
+      <main class="content">
+        <section class="section">
+          <div class="section-heading">
+            <p class="kicker">What this project is</p>
+            <h2>把“空仓库”变成一个能讲清楚的作品集入口</h2>
+          </div>
+          <div class="grid two-up">
+            <article class="panel">
+              <h3>项目定位</h3>
+              <p>
+                这是一个隐私优先的会话事件分析流水线。代码负责本地去重、候选召回、事件切片、匿名编码和结果汇总；
+                页面负责把这些产出变成简历可读、面试可讲、GitHub 可浏览的展示资产。
+              </p>
+            </article>
+            <article class="panel">
+              <h3>展示原则</h3>
+              <p>
+                只展示匿名、聚合、最小化信息；不放原文、不放姓名、不放 wxid、不放可识别细节。
+                所有语义标注都明确写成 <code>AI-assisted preliminary coding</code>，不冒充人工双人编码或独立验证。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <p class="kicker">Method</p>
+            <h2>流水线怎么工作的</h2>
+          </div>
+          <div class="timeline">
+            <div class="step">
+              <span>01</span>
+              <div>
+                <h3>本地校验与去重</h3>
+                <p>校验结构化输入，按时间戳、发送者、消息类型、内容四字段完全相等去重，保留稳定顺序中的第一条。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span>02</span>
+              <div>
+                <h3>候选召回与切片</h3>
+                <p>用本地关键词规则高召回压力候选，并把相邻候选合并成事件片段，方便后续人工可读与统计复跑。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span>03</span>
+              <div>
+                <h3>最小匿名标注</h3>
+                <p>仅保留事件号、A/B、季度、触发类型、回应类型、结果窗口与编码来源；信息不足时显式记为不确定。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span>04</span>
+              <div>
+                <h3>结果与门禁</h3>
+                <p>输出回应类型 × 30/60 分钟短期结果表、Wilson 区间、样本处置与隐私扫描；用完整性门禁防止错样本发布。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <p class="kicker">Results</p>
+            <h2>可以直接写进简历的结果</h2>
+          </div>
+          <div class="grid three-up">
+            <article class="metric">
+              <strong>31</strong>
+              <p>个候选被保留为可观察压力事件，其中 27 个学业压力、3 个职业/未来压力、1 个一般未来不确定。</p>
+            </article>
+            <article class="metric">
+              <strong>49</strong>
+              <p>个候选被排除，常见原因是转发、生成文本、玩笑、中性计划、第三方压力或证据不足。</p>
+            </article>
+            <article class="metric">
+              <strong>7/7</strong>
+              <p>自动测试全部通过，隐私扫描未发现结构化标识符、源发送者或长原文精确匹配。</p>
+            </article>
+          </div>
+          <div class="callout">
+            <p>
+              这些结果只能按“关联性”解释。样本小、事件嵌套、定义重叠和选择效应都限制了因果、预测和外推结论。
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <p class="kicker">Deliverables</p>
+            <h2>仓库里现在有哪些可审阅内容</h2>
+          </div>
+          <div class="grid two-up">
+            <article class="panel">
+              <h3>代码与文档</h3>
+              <ul class="link-list">
+                <li><a href="./privacy_research/run_pipeline.py">主流水线代码</a></li>
+                <li><a href="./privacy_research/apply_preliminary_coding.py">AI-assisted preliminary coding 应用脚本</a></li>
+                <li><a href="./privacy_research/README.md">项目 README</a></li>
+                <li><a href="./privacy_research/CODING_MANUAL.md">编码手册</a></li>
+                <li><a href="./privacy_research/LIMITATIONS.md">局限说明</a></li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h3>结果与包</h3>
+              <ul class="link-list">
+                <li><a href="./privacy_research/RESUME_PROJECT_PACKAGE.md">中英文简历项目包</a></li>
+                <li><a href="./privacy_research/RESUME_SUMMARY.md">简历摘要</a></li>
+                <li><a href="./privacy_research/VALIDATION_REPORT.md">验证报告</a></li>
+                <li><a href="./privacy_research/outputs/results.md">关联性结果表</a></li>
+                <li><a href="./privacy_research/outputs/sample_disposition.csv">样本处置表</a></li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <p class="kicker">Interview narrative</p>
+            <h2>面试里怎么讲</h2>
+          </div>
+          <article class="quote-card">
+            <p>
+              “我把一段真实但敏感的会话数据做成了一个只在本地跑、只输出匿名最小字段的研究流水线。关键词规则不是拿来直接下结论，而是用于高召回候选生成；真正的编码明确标成
+              AI-assisted preliminary coding，并且证据不足时直接记不确定，不靠猜。最后我把结果收敛成简历可读的项目页、验证报告和可复跑脚本，这样别人看的是方法和约束，而不是原始聊天内容。”
+            </p>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Built from the local project artifacts in <code>privacy_research/</code>. No raw chat content is exposed here.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -11,6 +11,7 @@ tmp/
 *.docx
 *.html
 *.mp3
+!index.html
 
 # Local audit contains a whole-source fingerprint and is regenerated locally.
 privacy_research/outputs/dedup_audit.json
